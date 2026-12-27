@@ -40,6 +40,11 @@ to avoid duplicates.
 6. Commit your change.
 7. Push your branch and open a pull request.
 
+## Releases
+
+Pushing a tag publishes to TestPyPI and then PyPI.
+The tag must equal the version in `pyproject.toml`, without a `v` prefix, for example `0.1.0`.
+
 ## Pull Requests
 
 - Reference related issues in the description.

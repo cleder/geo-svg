@@ -44,9 +44,8 @@ level = "warning"
 [lint.rules.truthy]
 level = "warning"
 
-# Keep `ryl format` compatible with yamlfmt (the legacy YAML formatter in the
-# yaml preset): leave quoting alone, use a single space before inline comments
-# and collapse runs of blank lines.
+# Leave quoting alone, use a single space before inline comments and collapse
+# runs of blank lines.
 [format]
 quote-style = "preserve"
 comment-spacing = 1
