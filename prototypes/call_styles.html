@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8">
+<title>PROTOTYPE: call styles</title>
+<style>
+body{font:15px system-ui;margin:24px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{vertical-align:top;text-align:left;padding:8px;border-right:1px solid #ddd}
+th{position:sticky;top:0;background:#fff} th p{font-weight:400;color:#555}
+pre{background:#f5f5f5;padding:10px;overflow:auto;font-size:13px}
+.out svg{width:280px;height:auto;border:1px solid #ccc}
+</style>
+<h1>PROTOTYPE: what does the calling code look like?</h1>
+<table><tr><th>A: one function<p>Smallest surface. Returns a str, so a notebook shows text, not a picture.</p></th><th>B: add to a Map<p>Familiar (folium, matplotlib). Mutable, so deriving a variant needs care.</p></th><th>C: describe a Map<p>A Map is a value matching the glossary. More brackets; conditional Layers mean building a list first.</p></th><th>D: chain<p>A value that reads top to bottom. Forgetting to reassign after add() silently drops the Layer.</p></th></tr><tr><td colspan="4"><h2>1. Just draw my data</h2><div class="out"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="457" viewBox="-25 -72 70 40"><path d="M-9,-37 L3,-37 L3,-49 L-9,-49 L-9,-37 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M5,-46 L17,-46 L17,-55 L5,-55 L5,-46 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M-6,-50 L2,-50 L2,-59 L-6,-59 L-6,-50 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/></svg></div></td></tr><tr><td><pre>svg = render(countries)</pre></td><td><pre>m = Map()
+m.add(countries)
+svg = m.to_svg()</pre></td><td><pre>svg = Map([countries]).to_svg()</pre></td><td><pre>svg = Map().add(countries).to_svg()</pre></td></tr><tr><td colspan="4"><h2>2. Background, three Layers, size</h2><div class="out"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="685" viewBox="-25 -72 70 40"><rect x="-25" y="-72" width="70" height="40" fill="#123a5a"/><path d="M-9,-37 L3,-37 L3,-49 L-9,-49 L-9,-37 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M5,-46 L17,-46 L17,-55 L5,-55 L5,-46 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M-6,-50 L2,-50 L2,-59 L-6,-59 L-6,-50 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M-0.1,-51.5 L2.3,-48.9 L13.4,-52.5 L24,-60" fill="none" stroke="#e33" stroke-width="0.5"/><circle cx="-0.1" cy="-51.5" r="1" fill="#fc0" stroke="#556" stroke-width="0.3"/><circle cx="2.3" cy="-48.9" r="1" fill="#fc0" stroke="#556" stroke-width="0.3"/><circle cx="13.4" cy="-52.5" r="1" fill="#fc0" stroke="#556" stroke-width="0.3"/></svg></div></td></tr><tr><td><pre>svg = render(
+    countries,
+    Layer(route, stroke=&quot;#e33&quot;),
+    Layer(cities, fill=&quot;#fc0&quot;),
+    background=Background(&quot;bluemarble.jpg&quot;),
+    width=1200,
+)</pre></td><td><pre>m = Map(
+    background=Background(&quot;bluemarble.jpg&quot;),
+    width=1200,
+)
+m.add(countries)
+m.add(route, stroke=&quot;#e33&quot;)
+m.add(cities, fill=&quot;#fc0&quot;)
+svg = m.to_svg()</pre></td><td><pre>svg = Map(
+    layers=[
+        countries,
+        Layer(route, stroke=&quot;#e33&quot;),
+        Layer(cities, fill=&quot;#fc0&quot;),
+    ],
+    background=Background(&quot;bluemarble.jpg&quot;),
+    width=1200,
+).to_svg()</pre></td><td><pre>svg = (
+    Map(background=Background(&quot;bluemarble.jpg&quot;), width=1200)
+    .add(countries)
+    .add(route, stroke=&quot;#e33&quot;)
+    .add(cities, fill=&quot;#fc0&quot;)
+    .to_svg()
+)</pre></td></tr><tr><td colspan="4"><h2>3. A Layer only sometimes</h2><div class="out"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="457" viewBox="-25 -72 70 40"><path d="M-9,-37 L3,-37 L3,-49 L-9,-49 L-9,-37 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M5,-46 L17,-46 L17,-55 L5,-55 L5,-46 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M-6,-50 L2,-50 L2,-59 L-6,-59 L-6,-50 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M-0.1,-51.5 L2.3,-48.9 L13.4,-52.5 L24,-60" fill="none" stroke="#e33" stroke-width="0.5"/></svg></div></td></tr><tr><td><pre>layers = [countries]
+if show_route:
+    layers.append(Layer(route, stroke=&quot;#e33&quot;))
+svg = render(*layers)</pre></td><td><pre>m = Map()
+m.add(countries)
+if show_route:
+    m.add(route, stroke=&quot;#e33&quot;)
+svg = m.to_svg()</pre></td><td><pre>layers = [countries]
+if show_route:
+    layers.append(Layer(route, stroke=&quot;#e33&quot;))
+svg = Map(layers).to_svg()</pre></td><td><pre>m = Map().add(countries)
+if show_route:
+    m = m.add(route, stroke=&quot;#e33&quot;)
+svg = m.to_svg()</pre></td></tr><tr><td colspan="4"><h2>4. One base, two Maps</h2><div class="out"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="457" viewBox="-25 -72 70 40"><path d="M-9,-37 L3,-37 L3,-49 L-9,-49 L-9,-37 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M5,-46 L17,-46 L17,-55 L5,-55 L5,-46 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><path d="M-6,-50 L2,-50 L2,-59 L-6,-59 L-6,-50 Z" fill-rule="evenodd" fill="#cfd8c0" stroke="#556" stroke-width="0.3"/><circle cx="-0.1" cy="-51.5" r="1" fill="#fc0" stroke="#556" stroke-width="0.3"/><circle cx="2.3" cy="-48.9" r="1" fill="#fc0" stroke="#556" stroke-width="0.3"/><circle cx="13.4" cy="-52.5" r="1" fill="#fc0" stroke="#556" stroke-width="0.3"/></svg></div></td></tr><tr><td><pre>base = [countries]
+plain = render(*base)
+svg = render(*base, Layer(cities, fill=&quot;#fc0&quot;))</pre></td><td><pre>def base():
+    m = Map()
+    m.add(countries)
+    return m
+
+plain = base().to_svg()
+m = base()
+m.add(cities, fill=&quot;#fc0&quot;)
+svg = m.to_svg()</pre></td><td><pre>base = [countries]
+plain = Map(base).to_svg()
+svg = Map([*base, Layer(cities, fill=&quot;#fc0&quot;)]).to_svg()</pre></td><td><pre>base = Map().add(countries)
+plain = base.to_svg()
+svg = base.add(cities, fill=&quot;#fc0&quot;).to_svg()</pre></td></tr></table>
