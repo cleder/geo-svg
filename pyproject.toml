@@ -1,0 +1,116 @@
+[project]
+name = "geo-svg"
+version = "0.1.0"
+description = "Ultralight static SVG maps from GeoJSON-compatible data"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+license-files = [
+  "LICENSE",
+]
+authors = [
+  { name = "Christian Ledermann", email = "christian.ledermann@gmail.com" },
+]
+keywords = [
+  "geojson",
+  "map",
+  "svg",
+]
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pygeoif>=1.6.0",
+]
+
+[project.urls]
+Changelog = "https://github.com/cleder/geo-svg/releases"
+Homepage = "https://github.com/cleder/geo-svg"
+Issues = "https://github.com/cleder/geo-svg/issues"
+Source = "https://github.com/cleder/geo-svg"
+
+[dependency-groups]
+dev = [
+  "complexipy>=9.0.0",
+  "prek>=0.6.2",
+  "pyrefly>=1.5.3",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.8",
+  "ty>=1.5.0",
+  "zuban>=0.11.2",
+]
+
+[build-system]
+requires = [
+  "uv_build>=0.14,<0.15",
+]
+build-backend = "uv_build"
+
+[tool.pyrefly]
+preset = "strict"
+search-path = [
+  "src",
+  ".",
+]
+
+[tool.pytest]
+addopts = [
+  "--cov-branch",
+  "--cov-fail-under=90",
+  "--cov-report=term-missing:skip-covered",
+  "--cov=geo_svg",
+  "--report-chars=a",
+]
+filterwarnings = [
+  "error",
+]
+strict = true
+testpaths = [
+  "tests",
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+ignore = [
+  "COM812",
+  "CPY001",
+]
+select = [
+  "ALL",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "D1",
+  "S101",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.rumdl]
+exclude = [
+  ".git",
+  ".github",
+]
+respect-gitignore = true
+
+[tool.rumdl.MD013]
+line-length = 0
+
+[tool.rumdl.MD041]
+enabled = false
+
+[tool.ty.rules]
+all = "error"

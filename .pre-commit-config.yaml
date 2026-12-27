@@ -1,0 +1,131 @@
+---
+repos:
+  - repo: meta
+    hooks:
+      - id: check-useless-excludes
+        description: Check for useless excludes in the pre-commit configuration
+      - id: check-hooks-apply
+        description: Check hooks apply to the repository
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        description: prevents giant files from being committed.
+      - id: check-docstring-first
+        description: checks a common error of defining a docstring after code.
+      - id: check-merge-conflict
+        description: checks for files that contain merge conflict strings.
+      - id: check-toml
+        description: checks toml files for parseable syntax.
+      - id: check-vcs-permalinks
+        description: ensures that links to vcs websites are permalinks.
+      - id: check-yaml
+        description: checks yaml files for parseable syntax.
+      - id: debug-statements
+        description: checks for debugger imports and py37+ `breakpoint()` calls in python source.
+      - id: detect-private-key
+        description: detects the presence of private keys.
+      - id: end-of-file-fixer
+        description: ensures that a file is either empty, or ends with one newline.
+      - id: mixed-line-ending
+        description: replaces or checks mixed line ending.
+      - id: name-tests-test
+        description: verifies that test files are named correctly.
+        args:
+          - --django
+      - id: no-commit-to-branch
+        description: don't commit to branch
+      - id: trailing-whitespace
+        description: trims trailing whitespace.
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+        description: Source code spell checker, binary install
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        description: Detect hardcoded secrets using Gitleaks
+  - repo: https://github.com/cleder/vercheck
+    rev: 0.4.0
+    hooks:
+      - id: vercheck
+        description: Check that the version in pyproject.toml/Cargo.toml is PEP-440 compliant (auto-detects whichever manifest is present; if both exist, they must agree).
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        description: Run 'ruff check' for extremely fast Python linting
+      - id: ruff-format
+        description: Run 'ruff format' for extremely fast Python formatting
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: v0.27
+    hooks:
+      - id: validate-pyproject
+        description: Validation library for a simple check on pyproject.toml, including optional dependencies
+        additional_dependencies:
+          - validate-pyproject-schema-store[all]
+  - repo: https://github.com/adamchainz/blacken-docs
+    rev: 1.21.0
+    hooks:
+      - id: blacken-docs
+        description: Run `black` on python code blocks in documentation files
+  - repo: https://github.com/facebook/pyrefly-pre-commit
+    rev: 1.5.3
+    hooks:
+      - id: pyrefly-check
+        description: Run `pyrefly check` for Python type checking.
+        additional_dependencies:
+          - pygeoif
+          - pytest
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.5.0
+    hooks:
+      - id: ty
+        description: Run 'ty' for extremely fast Python type checking
+  - repo: https://github.com/rohaquinlop/complexipy-pre-commit
+    rev: v9.0.0
+    hooks:
+      - id: complexipy
+        description: Run 'complexipy' for extremely fast calculation of cognitive complexity of Python files
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.14.0
+    hooks:
+      - id: uv-lock
+        description: Automatically run 'uv lock' on your project dependencies
+  - repo: https://github.com/zubanls/zuban-pre-commit
+    rev: v0.11.2
+    hooks:
+      - id: zuban
+        description: Zuban is a tool for static analysis and type checking in Python projects.
+        args:
+          - --pretty
+        additional_dependencies:
+          - pygeoif
+          - pytest
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.4.4
+    hooks:
+      - id: rumdl-fmt
+        description: Format Markdown files in place. Always exits 0; relies on pre-commit file-change detection.
+  - repo: https://github.com/owenlamont/ryl-pre-commit
+    rev: v0.31.0
+    hooks:
+      - id: ryl-check
+        description: Lint YAML files with the ryl CLI
+      - id: ryl-check-markdown
+        description: Lint YAML embedded in Markdown (front matter + fenced yaml blocks)
+  - repo: https://github.com/tombi-toml/tombi-pre-commit
+    rev: v1.12.5
+    hooks:
+      - id: tombi-format
+        exclude: ^uv\.lock$
+        description: A TOML formatter
+        args:
+          - --offline
+      - id: tombi-lint
+        exclude: ^uv\.lock$
+        description: A TOML linter
+        args:
+          - --offline
